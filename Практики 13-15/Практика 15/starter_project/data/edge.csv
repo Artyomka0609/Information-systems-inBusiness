@@ -1,0 +1,10 @@
+type;recipient;message
+PUSH;device-a1;Привет
+EMAIL;user@@example.com;test
+UNKNOWN;u-1;test
+SMS;123;test
+INTERNAL;u-100;яяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяя
+INTERNAL;u-100;яяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяя
+EMAIL;;test
+SMS;+79990000000;test
+SMS;+79990000000;test

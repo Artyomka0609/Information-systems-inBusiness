@@ -1,0 +1,25 @@
+digraph UML {
+graph [rankdir=TB, pad=0.1, nodesep=0.28, ranksep=0.43, bgcolor="white",splines=polyline];
+node [shape=plain, fontname="Arial", fontsize=13, fontcolor="#102B48"];
+edge [color="#43627F", arrowsize=0.8, arrowhead=vee];
+main [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#426385"><TR><TD BGCOLOR="#DFEBFA"><B>Main</B></TD></TR><TR><TD ALIGN="LEFT">+ main(args)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+csv [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#426385"><TR><TD BGCOLOR="#DFEBFA"><B>CsvReader</B></TD></TR><TR><TD ALIGN="LEFT">+ process(path, header, handler)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+main -> csv [style=dashed];
+s [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#426385"><TR><TD BGCOLOR="#DFEBFA"><B>NotificationService</B></TD></TR><TR><TD ALIGN="LEFT">− factory: ChannelProvider<BR ALIGN="LEFT"/>− validator: RequestValidator<BR ALIGN="LEFT"/>+ notify(request): NotificationResult<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+v [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#426385"><TR><TD BGCOLOR="#DFEBFA"><B>RequestValidator</B></TD></TR><TR><TD ALIGN="LEFT">+ MAX_LENGTH: int<BR ALIGN="LEFT"/>+ validate(request)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+p [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#426385"><TR><TD BGCOLOR="#D6F1EA"><B>«interface» ChannelProvider</B></TD></TR><TR><TD ALIGN="LEFT">+ get(type): NotificationChannel<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+f [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#426385"><TR><TD BGCOLOR="#DFEBFA"><B>ChannelFactory</B></TD></TR><TR><TD ALIGN="LEFT">− channels: Map<BR ALIGN="LEFT"/>+ get(type): NotificationChannel<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+ch [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#426385"><TR><TD BGCOLOR="#D6F1EA"><B>«interface» NotificationChannel</B></TD></TR><TR><TD ALIGN="LEFT">+ supports(request): boolean<BR ALIGN="LEFT"/>+ send(request): NotificationResult<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+req [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#426385"><TR><TD BGCOLOR="#DFEBFA"><B>NotificationRequest</B></TD></TR><TR><TD ALIGN="LEFT">− type: ChannelType<BR ALIGN="LEFT"/>− recipient, message: String<BR ALIGN="LEFT"/>+ hasMessage(): boolean<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+res [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#426385"><TR><TD BGCOLOR="#DFEBFA"><B>NotificationResult</B></TD></TR><TR><TD ALIGN="LEFT">− success: boolean<BR ALIGN="LEFT"/>− details: String<BR ALIGN="LEFT"/>+ error(…), simulated(…)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+type [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#426385"><TR><TD BGCOLOR="#DFEBFA"><B>«enum» ChannelType</B></TD></TR><TR><TD ALIGN="LEFT">EMAIL, SMS, INTERNAL, PUSH<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+Email [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#426385"><TR><TD BGCOLOR="#DFEBFA"><B>EmailChannel</B></TD></TR><TR><TD ALIGN="LEFT">+ supports(…)<BR ALIGN="LEFT"/>+ send(…)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+ch -> Email [dir=back,arrowtail=empty,style=dashed];
+Sms [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#426385"><TR><TD BGCOLOR="#DFEBFA"><B>SmsChannel</B></TD></TR><TR><TD ALIGN="LEFT">+ supports(…)<BR ALIGN="LEFT"/>+ send(…)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+ch -> Sms [dir=back,arrowtail=empty,style=dashed];
+Internal [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#426385"><TR><TD BGCOLOR="#DFEBFA"><B>InternalChannel</B></TD></TR><TR><TD ALIGN="LEFT">+ supports(…)<BR ALIGN="LEFT"/>+ send(…)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+ch -> Internal [dir=back,arrowtail=empty,style=dashed];
+Push [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#426385"><TR><TD BGCOLOR="#DFEBFA"><B>PushChannel</B></TD></TR><TR><TD ALIGN="LEFT">+ supports(…)<BR ALIGN="LEFT"/>+ send(…)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+ch -> Push [dir=back,arrowtail=empty,style=dashed];
+main -> s; s -> p; s -> v; v -> req [style=dashed]; req -> type; p -> f [dir=back,arrowtail=empty,style=dashed]; f -> ch; s -> ch [style=dashed]; ch -> res [style=dashed]; ch -> req [style=dashed]; {rank=same;ch;res;req;}
+}
