@@ -1,0 +1,14 @@
+digraph UML {
+graph [rankdir=TB, pad=0.1, nodesep=0.28, ranksep=0.43, bgcolor="white",splines=polyline];
+node [shape=plain, fontname="Arial", fontsize=13, fontcolor="#102B48"];
+edge [color="#43627F", arrowsize=0.8, arrowhead=vee];
+main [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#426385"><TR><TD BGCOLOR="#DFEBFA"><B>Main</B></TD></TR><TR><TD ALIGN="LEFT">+ main(args)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+csv [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#426385"><TR><TD BGCOLOR="#DFEBFA"><B>CsvReader</B></TD></TR><TR><TD ALIGN="LEFT">+ process(path, header, handler)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+main -> csv [style=dashed];
+s [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#426385"><TR><TD BGCOLOR="#DFEBFA"><B>BookingService</B></TD></TR><TR><TD ALIGN="LEFT">− repo: BookingStore<BR ALIGN="LEFT"/>− rules: BookingRules<BR ALIGN="LEFT"/>+ book(…): Booking<BR ALIGN="LEFT"/>+ isAvailable(…): boolean<BR ALIGN="LEFT"/>− findConflict(…): Optional&lt;Booking&gt;<BR ALIGN="LEFT"/>~ overlaps(…): boolean<BR ALIGN="LEFT"/>− gapTooShort(…): boolean<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+i [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#426385"><TR><TD BGCOLOR="#D6F1EA"><B>«interface» BookingStore</B></TD></TR><TR><TD ALIGN="LEFT">+ save(Booking)<BR ALIGN="LEFT"/>+ findByRoom(roomId): List&lt;Booking&gt;<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+r [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#426385"><TR><TD BGCOLOR="#DFEBFA"><B>BookingRepository</B></TD></TR><TR><TD ALIGN="LEFT">− data: Map&lt;String, Booking&gt;<BR ALIGN="LEFT"/>+ save(Booking)<BR ALIGN="LEFT"/>+ findByRoom(roomId): List&lt;Booking&gt;<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+b [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#426385"><TR><TD BGCOLOR="#DFEBFA"><B>Booking</B></TD></TR><TR><TD ALIGN="LEFT">− id, roomId: String<BR ALIGN="LEFT"/>− start, end: LocalDateTime<BR ALIGN="LEFT"/>+ duration(): Duration<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+p [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#426385"><TR><TD BGCOLOR="#DFEBFA"><B>BookingRules</B></TD></TR><TR><TD ALIGN="LEFT">− minimum, maximum: Duration<BR ALIGN="LEFT"/>− buffer: Duration<BR ALIGN="LEFT"/>+ validate(room, start, end)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+main -> s; s -> i; s -> p; i -> r [dir=back,arrowtail=empty,style=dashed]; r -> b [dir=both,arrowtail=odiamond,minlen=3,label="0..*",fontsize=10]; s -> b [style=dashed]; {rank=same; r; b;}
+}
